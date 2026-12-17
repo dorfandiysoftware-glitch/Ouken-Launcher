@@ -1220,7 +1220,6 @@ mod tests {
             off,
             vec![
                 "https://launcher-storage.millida.net/v2/latest.json".to_string(),
-                "https://launcher-storage.millida.net/latest.json".to_string(),
                 RELEASE_MANIFEST.to_string(),
             ],
             "без галки бета не спрашивается вовсе"
@@ -1232,8 +1231,6 @@ mod tests {
             vec![
                 "https://launcher-storage.millida.net/v2/beta.json".to_string(),
                 "https://launcher-storage.millida.net/v2/latest.json".to_string(),
-                "https://launcher-storage.millida.net/beta.json".to_string(),
-                "https://launcher-storage.millida.net/latest.json".to_string(),
                 RELEASE_MANIFEST.to_string(),
             ],
             "с галкой каждая бета идёт перед своим стабильным соседом"

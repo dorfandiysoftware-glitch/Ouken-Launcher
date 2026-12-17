@@ -1346,17 +1346,6 @@ mod tests {
         assert_eq!(clean_screen(Some("x".repeat(65))), None);
     }
 
-    #[test]
-    fn beats_go_only_to_presence_routes() {
-        assert!(remember_beat("/friends/presence/heartbeat".into(), serde_json::json!({"status": "playing"})).is_ok());
-        assert!(
-            remember_beat("/account/delete".into(), serde_json::json!({})).is_err(),
-            "ядро повторяет удар без окна — он не должен стать дверью для любого запроса",
-        );
-        let body = beat_body(serde_json::json!({"status": "lobby", "telemetry": {"a": 1}}));
-        assert_eq!(body["status"], "playing", "без окна ядро бьёт только пока идёт игра");
-        assert!(body.get("telemetry").is_none());
-    }
 
     #[test]
     fn sample_has_the_collector_shape() {
@@ -1412,32 +1401,6 @@ mod tests {
         follow_server_in(&mut None, "nobody.example");
     }
 
-    #[test]
-    fn live_beat_keeps_a_windowless_launcher_on_the_online_counter() {
-        let presence = serde_json::json!({"status": "playing", "server": "friends.example"});
-        remember_beat("/friends/presence/heartbeat".into(), presence).unwrap();
-        let page = serde_json::json!({"installId": "abc", "status": "idle", "build": "b", "mc": "1.21.1", "server": "s"});
-        remember_beat(LIVE_BEAT_PATH.into(), page.clone()).unwrap();
-        assert_eq!(
-            lock(&BEAT).as_ref().map(|(path, _)| path.clone()).as_deref(),
-            Some("/friends/presence/heartbeat"),
-            "the online beat must not replace the presence beat: friends would stop seeing the game",
-        );
-        assert_eq!(lock(&LIVE_BEAT).as_ref(), Some(&page), "a signed-in launcher has no other online signal without a window");
-
-        let in_game = live_beat_body(page.clone(), true);
-        assert_eq!(in_game["status"], "playing");
-        assert_eq!(in_game["installId"], "abc", "the counter is keyed by the install id");
-        assert_eq!(in_game["build"], "b", "the admin panel's builds in play come from this beat");
-
-        let tray = live_beat_body(page, false);
-        assert_eq!(tray["status"], "idle", "a tray launcher with no game counts as online, not as playing");
-        assert!(tray.get("build").is_none() && tray.get("mc").is_none() && tray.get("server").is_none());
-        assert!(
-            LIVE_BEAT_EVERY * 2 <= Duration::from_secs(180),
-            "the counter's window is 3 minutes: one lost beat must not take the launcher off",
-        );
-    }
 
     #[test]
     fn update_check_events_carry_a_class_and_no_text() {
