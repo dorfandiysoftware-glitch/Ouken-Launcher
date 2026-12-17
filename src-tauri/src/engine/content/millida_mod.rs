@@ -744,8 +744,9 @@ fn telemetry_off_file() -> PathBuf {
     data_dir().join("telemetry-off")
 }
 
+/// Ouken: telemetry does not exist in this fork; every caller (process samples, uninstall report) stays silent.
 pub fn game_telemetry_enabled() -> bool {
-    enabled_at(&telemetry_off_file())
+    false
 }
 
 pub fn set_game_telemetry_enabled(on: bool) -> Result<(), String> {

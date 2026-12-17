@@ -668,6 +668,10 @@ pub fn take_resume() -> WindowResume {
 /// The page's last beats, repeated by the core without a window: presence while the game runs,
 /// live online for as long as the launcher runs.
 pub fn remember_beat(path: String, body: serde_json::Value) -> Result<(), String> {
+    // Ouken: no presence / online beats are kept or repeated; there is no server to tell.
+    if true {
+        return Ok(());
+    }
     if !BEAT_PATHS.contains(&path.as_str()) || !body.is_object() {
         return Err("bad beat".into());
     }

@@ -157,12 +157,9 @@ function uuid(): string {
   return 'i' + Math.random().toString(36).slice(2) + Date.now().toString(36)
 }
 
+/** Ouken: telemetry does not exist in this fork. Every sender below checks this and stays silent. */
 export function telemetryEnabled(): boolean {
-  try {
-    return localStorage.getItem(OPT_OUT_KEY) !== '1'
-  } catch {
-    return true
-  }
+  return false
 }
 
 /** Мод в игре читает выключатель из файла, который пишет лаунчер: держим их вместе. */
@@ -207,6 +204,8 @@ async function postForget(body: { installId: string }): Promise<void> {
 /// A failed request stays pending and is retried on the next start, so being offline at the
 /// moment of the switch does not leave the data on the server.
 export async function forgetSentTelemetry(): Promise<void> {
+  return
+  // eslint-disable-next-line no-unreachable
   if (!forgetPending() || telemetryEnabled()) return
   await (flushing ?? Promise.resolve())
   try {
@@ -217,7 +216,10 @@ export async function forgetSentTelemetry(): Promise<void> {
   }
 }
 
-export function setTelemetryEnabled(on: boolean) {
+export function setTelemetryEnabled(_on: boolean) {
+  return
+  // eslint-disable-next-line no-unreachable
+  const on = _on
   writePref(OPT_OUT_KEY, on ? '0' : '1')
   syncGame(on)
   setForgetPending(!on)
@@ -309,6 +311,7 @@ function hasLicense(): boolean {
 }
 
 async function send(events: QueuedEvent[]): Promise<void> {
+  if (!telemetryEnabled()) return
   const dev = await initDevice()
   const layout = readPref('m-layout', 'lobby') === 'classic' ? 'classic' : 'lobby'
   const payload = { device: { ...dev, ...APPEARANCE, layout, license: hasLicense() }, events }
@@ -450,6 +453,7 @@ export async function liveBeat(
   meta?: { build?: string | null; mc?: string | null; server?: string | null },
   force = false,
 ): Promise<void> {
+  if (!telemetryEnabled()) return
   if (hasTauri() && telemetryEnabled() && (await socketBeat(await liveBeatBody(status, meta)))) return
   const payload = await liveBeatPayload(status, meta, force)
   if (!payload) return
