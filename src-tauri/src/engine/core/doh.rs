@@ -251,6 +251,12 @@ pub(crate) async fn lookup(host: &str) -> Result<Vec<IpAddr>, String> {
     resolve_with(host, system_lookup, doh_race, PATIENCE).await
 }
 
+/// Domains of the original project's closed services that this fork never contacts.
+pub(crate) fn is_blocked_host(host: &str) -> bool {
+    let h = host.trim_end_matches('.').to_ascii_lowercase();
+    ["millida.net", "millida.trade"].iter().any(|d| h == *d || h.ends_with(&format!(".{d}")))
+}
+
 /// Plugged into the HTTP client as its name resolver.
 pub(crate) struct FallbackDns;
 
@@ -258,6 +264,12 @@ impl reqwest::dns::Resolve for FallbackDns {
     fn resolve(&self, name: reqwest::dns::Name) -> reqwest::dns::Resolving {
         let host = name.as_str().to_string();
         Box::pin(async move {
+            // Ouken: the launcher never talks to Milida's servers. Every name under their domains fails to resolve,
+            // so no code path (leftover telemetry, accounts, CDN) can reach them.
+            if is_blocked_host(&host) {
+                return Err(Box::new(std::io::Error::other("blocked by Ouken: Milida services are not used"))
+                    as Box<dyn std::error::Error + Send + Sync>);
+            }
             let pinned = super::edges::order(&host).await;
             let ips = if pinned.is_empty() {
                 lookup(&host)
@@ -279,6 +291,17 @@ pub(crate) fn resolver() -> Arc<FallbackDns> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn milida_domains_are_blocked_everything_else_is_not() {
+        for h in ["api.millida.net", "millida.net", "CDN.Millida.Trade.", "garage.millida.net"] {
+            assert!(is_blocked_host(h), "{h}");
+        }
+        for h in ["api.modrinth.com", "notmillida.net", "millida.net.example.com", "github.com"] {
+            assert!(!is_blocked_host(h), "{h}");
+        }
+    }
+
     use std::sync::atomic::{AtomicUsize, Ordering};
 
     fn ip(a: u8, b: u8, c: u8, d: u8) -> IpAddr {

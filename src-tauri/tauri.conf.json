@@ -67,11 +67,8 @@
           "http://ipc.localhost",
           "asset:",
           "http://asset.localhost",
-          "https://api.millida.net",
-          "wss://api.millida.net",
           "https://api.modrinth.com",
-          "https://cdn.modrinth.com",
-          "https://millida.net"
+          "https://cdn.modrinth.com"
         ],
         "worker-src": [
           "'self'",
@@ -148,11 +145,8 @@
           "ws://localhost:5173",
           "http://127.0.0.1:5173",
           "http://localhost:5173",
-          "https://api.millida.net",
-          "wss://api.millida.net",
           "https://api.modrinth.com",
-          "https://cdn.modrinth.com",
-          "https://millida.net"
+          "https://cdn.modrinth.com"
         ],
         "worker-src": [
           "'self'",
@@ -244,9 +238,7 @@
     },
     "updater": {
       "endpoints": [
-        "https://launcher-storage.millida.net/v2/gh/latest.json?v={{current_version}}",
-        "https://launcher-storage.millida.net/v2/latest.json?v={{current_version}}",
-        "https://github.com/millida/launcher/releases/latest/download/latest.json"
+        "https://github.com/dorfandiysoftware-glitch/Ouken-Launcher/releases/latest/download/latest.json"
       ],
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDI5MzUwRDVGRUE4NUI5NzcKUldSM3VZWHFYdzAxS1VyamhaeUdwQkRTNzZwN3U2WXRjaDFpWDZ6b3FvLzN0bkFvY3JwWEFQeCsK",
       "windows": {
