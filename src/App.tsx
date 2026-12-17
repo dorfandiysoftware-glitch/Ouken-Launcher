@@ -561,6 +561,18 @@ export function App() {
       const acc = getAccount()
       const millida = getMillidaAccount()
       if (millida) markMillidaEver()
+      // Ouken: there is no cloud account. A game account (Microsoft or offline) is all it takes to enter;
+      // without one the first-run "game account" step opens instead of the Millida sign-in.
+      if (!preview) {
+        if (acc && hasGameAccount()) {
+          enterApp(entered)
+          entered = true
+        } else {
+          useUi.getState().setLogged(false)
+          useFirstRun.setState({ open: true })
+        }
+        return
+      }
       // Ядро не ответило: сессия, скорее всего, жива — открываем лаунчер сразу и переспрашиваем в фоне.
       if (!preview && millida && check === 'failed') {
         if (!entered) {
