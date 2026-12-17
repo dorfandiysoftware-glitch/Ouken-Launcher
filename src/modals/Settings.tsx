@@ -279,7 +279,7 @@ export function Settings({ on }: { on: boolean }) {
   const [autostart, setAutostartOn] = useState(false)
   const [streakRemind, setStreakRemindOn] = useState(streakRemindOn)
   const [afford, setAfford] = useState(affordNoticeOn)
-  const [discord, setDiscord] = useState(() => localStorage.getItem('m-discord') !== '0')
+  const [discord, setDiscord] = useState(() => localStorage.getItem('m-discord') === '1')
   const [musicAuto, setMusicAuto] = useState(musicAutostartOn)
   const [soundMd, setSoundMd] = useState<SoundMode>(soundMode)
   const [soundVol, setSoundVol] = useState(soundVolume)

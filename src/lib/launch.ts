@@ -122,7 +122,8 @@ export async function reconcileGameSession(): Promise<void> {
   } catch {}
 }
 
-export const discordEnabled = () => localStorage.getItem('m-discord') !== '0'
+// Ouken: Discord activity is opt-in (it also needs your own application id, see discord.rs).
+export const discordEnabled = () => localStorage.getItem('m-discord') === '1'
 
 /**
  * Показывается ли прямо сейчас активность Millida в Discord и на каком
