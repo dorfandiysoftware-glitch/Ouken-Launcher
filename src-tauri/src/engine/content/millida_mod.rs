@@ -337,6 +337,9 @@ async fn install_for_launch(app: &AppHandle, profile: &str) -> Result<MillidaMod
 }
 
 async fn run_install(app: &AppHandle, profile: String, wait: Option<Duration>) -> Result<MillidaModState, String> {
+    if !millida_mod_enabled() {
+        return Err("Ouken does not install the Millida mod".into());
+    }
     let job = Job::start(format!("millida-mod:{}", profile), "Косметика Millida")?;
     let res = install_job(app, &job, profile, wait).await;
     job.finish(app, res)
@@ -517,6 +520,10 @@ const _: () = assert!(
 /// The two small lists a few seconds after start, the jars a little later (the lobby comes
 /// first), then both every `PREFETCH_EVERY`.
 pub(crate) fn arm_mod_prefetch() {
+    // Ouken: nothing to prefetch, the mod is not used.
+    if !millida_mod_enabled() {
+        return;
+    }
     tauri::async_runtime::spawn(async {
         tokio::time::sleep(Duration::from_secs(5)).await;
         warm_lists_if_used().await;
@@ -730,8 +737,10 @@ fn disabled_file() -> PathBuf {
     data_dir().join("millida-mod-off")
 }
 
+/// Ouken: the original project's in-game mod (menu, hosting, friends, wardrobe, cosmetics) is never installed.
+/// Because this is false, every launch also removes a copy that an earlier Millida build left in the profile.
 pub fn millida_mod_enabled() -> bool {
-    enabled_at(&disabled_file())
+    false
 }
 
 pub fn millida_mod_wanted(profile: &str) -> bool {
