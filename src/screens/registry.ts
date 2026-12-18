@@ -11,7 +11,7 @@ export const PRELOAD_GAP_MS = 400
 
 // Imports are shared with lazy() so a prewarmed chunk is reused, not fetched twice.
 const loaders = {
-  play: () => import('./Play'),
+  play: () => import('./ClassicHome'),
   builds: () => import('./Builds'),
   servers: () => import('./Servers'),
   mods: () => import('./Mods'),
@@ -33,7 +33,6 @@ function open<K extends LiveScreenId>(id: K): ReturnType<(typeof loaders)[K]> {
 // Раскладка «Классика»: главная обёрнута в ClassicHome, а он тянет Play — статически его
 // нельзя импортировать из App, иначе всё лобби уезжает в стартовый бандл.
 export const ClassicHome = lazy(() => import('./ClassicHome').then((m) => ({ default: m.ClassicHome })))
-export const Play = lazy(() => open('play').then((m) => ({ default: m.Play })))
 export const Builds = lazy(() => open('builds').then((m) => ({ default: m.Builds })))
 export const Servers = lazy(() => open('servers').then((m) => ({ default: m.Servers })))
 export const Mods = lazy(() => open('mods').then((m) => ({ default: m.Mods })))

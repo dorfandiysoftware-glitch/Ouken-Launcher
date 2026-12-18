@@ -2,7 +2,7 @@ import { Suspense, lazy, useEffect } from 'react'
 import { bisectTakesCrash } from './state/bisect'
 import { SvgSprite } from './components/SvgSprite'
 import { Titlebar } from './components/Titlebar'
-import { HubTopTabs, Sidebar } from './components/Sidebar'
+import { HubTopTabs } from './components/Sidebar'
 import { useLayout } from './state/layout'
 import type { ScreenId } from './state/ui'
 import { LaunchToast, Toast } from './components/Toast'
@@ -14,7 +14,6 @@ import {
   ClassicHome,
   Mods,
   PlayHub,
-  Play,
   Servers,
   Settings,
   Skins,
@@ -694,12 +693,10 @@ export function App() {
               const c = document.querySelector('.content')
               if (c) c.scrollTop = 0
             }
-            return classic ? (
+            return (
               <Suspense fallback={null}>
                 <ClassicSidebar onNav={onNav} />
               </Suspense>
-            ) : (
-              <Sidebar onNav={onNav} />
             )
           })()}
           <main className={'content' + (navPending ? ' nav-pending' : '')}>
@@ -718,7 +715,7 @@ export function App() {
               <ScreenOpenProbe screen={screen} />
               {screen === 'play' && (
                 <Guard what="Лобби">
-                  {classic ? <ClassicHome on /> : <Play on />}
+                  <ClassicHome on />
                 </Guard>
               )}
               {screen === 'builds' && (
