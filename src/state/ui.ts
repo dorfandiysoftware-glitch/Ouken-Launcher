@@ -7,21 +7,12 @@ import { screenClicked } from '../lib/screenOpen'
 import { tx } from '../i18n'
 import type { SoundEvent } from '../lib/sound'
 
-export type ScreenId =
-  | 'play'
-  | 'premium'
-  | 'plus'
-  | 'builds'
-  | 'servers'
-  | 'mods'
-  | 'skins'
-  | 'rubies'
-  | 'friends'
-  | 'top'
-  | 'chat'
-  | 'hosting'
-  | 'playhub'
-  | 'settings'
+/** Screens of the original project's cloud features. They no longer exist: opening one lands on the main screen. */
+export const DEAD_SCREENS = ['premium', 'plus', 'rubies', 'friends', 'top', 'chat', 'hosting'] as const
+export type DeadScreenId = (typeof DEAD_SCREENS)[number]
+export type LiveScreenId = 'play' | 'builds' | 'servers' | 'mods' | 'skins' | 'playhub' | 'settings'
+export type ScreenId = LiveScreenId | DeadScreenId
+export const liveScreen = (s: ScreenId): LiveScreenId => ((DEAD_SCREENS as readonly string[]).includes(s) ? 'play' : (s as LiveScreenId))
 export type ModalId =
   | 'nbModal'
   | 'bsModal'
@@ -140,7 +131,8 @@ export const useUi = create<UiState>((set, get) => ({
   // Код экрана уже в памяти: рисуем его переходом (старый экран остаётся, пока новый не готов, и
   // притушен — нажатие видно сразу). Кода ещё нет — переключаем сразу: вместо пустого ожидания
   // человек видит скелетон, пока чанк грузится.
-  setScreen: (s) => {
+  setScreen: (s0) => {
+    const s = liveScreen(s0)
     screenClicked(s, get().screen)
     if (!screenReady(s)) return set({ screen: s, navPending: false })
     set({ navPending: true })

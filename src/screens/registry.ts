@@ -1,5 +1,6 @@
 import { lazy } from 'react'
-import type { ScreenId } from '../state/ui'
+import type { LiveScreenId, ScreenId } from '../state/ui'
+import { liveScreen } from '../state/ui'
 import { afterFirstInteraction, idle } from '../lib/idle'
 import { markScreenReady } from '../lib/screenReady'
 
@@ -11,25 +12,18 @@ export const PRELOAD_GAP_MS = 400
 // Imports are shared with lazy() so a prewarmed chunk is reused, not fetched twice.
 const loaders = {
   play: () => import('./Play'),
-  premium: () => import('./Premium'),
-  plus: () => import('./Plus'),
   builds: () => import('./Builds'),
   servers: () => import('./Servers'),
   mods: () => import('./Mods'),
   skins: () => import('./Skins'),
-  rubies: () => import('./Rubies'),
-  friends: () => import('./Friends'),
-  top: () => import('./Top'),
-  chat: () => import('./Messages'),
-  hosting: () => import('./Hosting'),
   playhub: () => import('./PlayHub'),
   settings: () => import('../modals/Settings'),
-} satisfies Record<ScreenId, () => Promise<unknown>>
+} satisfies Record<LiveScreenId, () => Promise<unknown>>
 
-const started = new Set<ScreenId>()
+const started = new Set<LiveScreenId>()
 
 /** Любое начало загрузки экрана (переходом, наведением, предзагрузкой) — отметка «уже грузится». */
-function open<K extends ScreenId>(id: K): ReturnType<(typeof loaders)[K]> {
+function open<K extends LiveScreenId>(id: K): ReturnType<(typeof loaders)[K]> {
   started.add(id)
   const loaded = loaders[id]() as ReturnType<(typeof loaders)[K]>
   void loaded.then(() => markScreenReady(id), () => undefined)
@@ -40,21 +34,15 @@ function open<K extends ScreenId>(id: K): ReturnType<(typeof loaders)[K]> {
 // нельзя импортировать из App, иначе всё лобби уезжает в стартовый бандл.
 export const ClassicHome = lazy(() => import('./ClassicHome').then((m) => ({ default: m.ClassicHome })))
 export const Play = lazy(() => open('play').then((m) => ({ default: m.Play })))
-export const Premium = lazy(() => open('premium').then((m) => ({ default: m.Premium })))
-export const Plus = lazy(() => open('plus').then((m) => ({ default: m.Plus })))
 export const Builds = lazy(() => open('builds').then((m) => ({ default: m.Builds })))
 export const Servers = lazy(() => open('servers').then((m) => ({ default: m.Servers })))
 export const Mods = lazy(() => open('mods').then((m) => ({ default: m.Mods })))
 export const Skins = lazy(() => open('skins').then((m) => ({ default: m.Skins })))
-export const Rubies = lazy(() => open('rubies').then((m) => ({ default: m.Rubies })))
-export const Friends = lazy(() => open('friends').then((m) => ({ default: m.Friends })))
-export const Top = lazy(() => open('top').then((m) => ({ default: m.Top })))
-export const Messages = lazy(() => open('chat').then((m) => ({ default: m.Messages })))
-export const Hosting = lazy(() => open('hosting').then((m) => ({ default: m.Hosting })))
 export const PlayHub = lazy(() => open('playhub').then((m) => ({ default: m.PlayHub })))
 export const Settings = lazy(() => open('settings').then((m) => ({ default: m.Settings })))
 
-export function preloadScreen(id: ScreenId) {
+export function preloadScreen(id0: ScreenId) {
+  const id = liveScreen(id0)
   if (started.has(id)) return
   void open(id).catch(() => started.delete(id))
 }
@@ -66,18 +54,11 @@ export function preloadScreen(id: ScreenId) {
 export const PRELOAD_ORDER: readonly ScreenId[] = [
   'play',
   'playhub',
-  'rubies',
   'skins',
-  'friends',
   'settings',
-  'chat',
-  'hosting',
-  'top',
   'servers',
   'mods',
   'builds',
-  'plus',
-  'premium',
 ]
 
 /** Сколько экранов подгружать вперёд на слабом ПК: остальные откроются по требованию. */
