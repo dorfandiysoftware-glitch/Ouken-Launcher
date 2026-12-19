@@ -15,7 +15,6 @@ const loaders = {
   builds: () => import('./Builds'),
   servers: () => import('./Servers'),
   mods: () => import('./Mods'),
-  skins: () => import('./Skins'),
   playhub: () => import('./PlayHub'),
   settings: () => import('../modals/Settings'),
 } satisfies Record<LiveScreenId, () => Promise<unknown>>
@@ -36,7 +35,6 @@ export const ClassicHome = lazy(() => import('./ClassicHome').then((m) => ({ def
 export const Builds = lazy(() => open('builds').then((m) => ({ default: m.Builds })))
 export const Servers = lazy(() => open('servers').then((m) => ({ default: m.Servers })))
 export const Mods = lazy(() => open('mods').then((m) => ({ default: m.Mods })))
-export const Skins = lazy(() => open('skins').then((m) => ({ default: m.Skins })))
 export const PlayHub = lazy(() => open('playhub').then((m) => ({ default: m.PlayHub })))
 export const Settings = lazy(() => open('settings').then((m) => ({ default: m.Settings })))
 
@@ -53,7 +51,6 @@ export function preloadScreen(id0: ScreenId) {
 export const PRELOAD_ORDER: readonly ScreenId[] = [
   'play',
   'playhub',
-  'skins',
   'settings',
   'servers',
   'mods',

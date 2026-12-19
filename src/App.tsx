@@ -2,7 +2,7 @@ import { Suspense, lazy, useEffect } from 'react'
 import { bisectTakesCrash } from './state/bisect'
 import { SvgSprite } from './components/SvgSprite'
 import { Titlebar } from './components/Titlebar'
-import { HubTopTabs } from './components/Sidebar'
+import { HubTopTabs } from './components/HubTopTabs'
 import { useLayout } from './state/layout'
 import type { ScreenId } from './state/ui'
 import { LaunchToast, Toast } from './components/Toast'
@@ -16,13 +16,11 @@ import {
   PlayHub,
   Servers,
   Settings,
-  Skins,
   preloadScreens,
 } from './screens/registry'
 // Раскладка «Классика» — выбор в настройках, у остальных её код не нужен.
 const ClassicSidebar = lazy(() => import('./components/ClassicSidebar').then((m) => ({ default: m.ClassicSidebar })))
 const InstancePage = lazy(() => import('./modals/InstancePage').then((m) => ({ default: m.InstancePage })))
-const ChestOpenHost = lazy(() => import('./components/daily/ChestOpen').then((m) => ({ default: m.ChestOpenHost })))
 // Kept out of the startup bundle: most sessions never open them, and each is mounted
 // on its first opening and stays mounted so the closing transition still plays.
 const ProjectModal = lazy(() => import('./modals/Project').then((m) => ({ default: m.ProjectModal })))
@@ -30,14 +28,10 @@ const NewBuildModal = lazy(() => import('./modals/NewBuild').then((m) => ({ defa
 const OnboardingModal = lazy(() => import('./modals/Onboarding').then((m) => ({ default: m.OnboardingModal })))
 import { gameStepPending, hasGameAccount, useFirstRun } from './state/firstRun'
 import { UpdateBanner } from './components/UpdateBanner'
-import { PartyHost } from './components/party/PartyHost'
-import { ChatNotify } from './components/ChatNotify'
 import {
   AccountAddModal,
   AccountManagerModal,
   BuildPicker,
-  BuyModal,
-  CallPanel,
   CommandPalette,
   ConfirmModal,
   CrashModal,
@@ -49,27 +43,18 @@ import {
   Login,
   MigrateBuildModal,
   LiveLog,
-  MilliDock,
   ModpackVersionsOverlay,
   MoveBuildsModal,
   PackCodeHost,
   PackKeyHost,
   PixelTip,
   PlayhubBar,
-  RewardHost,
-  GiftOpenHost,
-  GiftForHost,
-  RoomModals,
   ScreenshotsOverlay,
   ServerDetail,
   Tour,
   LagCard,
-  OgonekSkate,
-  LobbyKeeper,
   McNewsModal,
   WallpaperLibrary,
-  WishWatch,
-  PayQrHost,
 } from './components/hosts'
 import { Installs } from './components/Installs'
 import { PackDrop } from './components/PackDrop'
@@ -733,11 +718,6 @@ export function App() {
                   <Mods on />
                 </Guard>
               )}
-              {screen === 'skins' && (
-                <Guard what="Экран скинов">
-                  <Skins on />
-                </Guard>
-              )}
               {screen === 'playhub' && (
                 <Guard what="Библиотека">
                   <PlayHub on />
@@ -758,8 +738,6 @@ export function App() {
           </Suspense>
         )}
         {/* 3D-персонаж лобби переживает уход с главной: возврат без пересборки сцены. */}
-        <LobbyKeeper />
-        <MilliDock />
         <ImportModal />
         <MoveBuildsModal />
         {projectMounted && (
@@ -774,7 +752,6 @@ export function App() {
         )}
         <AccountAddModal />
         <AccountManagerModal />
-        <BuyModal />
         <ScreenshotsOverlay />
         <ModpackVersionsOverlay />
         <MigrateBuildModal />
@@ -783,16 +760,11 @@ export function App() {
         <DepPlanModal />
         <ServerModsModal />
         <PackCodeHost />
-        <PartyHost />
         <CrashModal />
         <BisectWizard />
         <LagCard />
-        <OgonekSkate />
         <LiveLog />
         <ServerDetail />
-        <ChatNotify />
-        <CallPanel />
-        <RoomModals />
         {/* Mounted last: it asks on top of any other modal, and DOM order breaks
             ties between equal z-index values. */}
         <McNewsModal />
@@ -810,15 +782,9 @@ export function App() {
         <PackDrop />
         <LaunchToast />
         <Toast />
-        <RewardHost />
-        <GiftOpenHost />
-        <GiftForHost />
-        <PayQrHost />
         <Suspense fallback={null}>
-          <ChestOpenHost />
         </Suspense>
         <PixelTip />
-        <WishWatch />
       </div>
     </>
   )

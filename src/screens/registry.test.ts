@@ -7,23 +7,23 @@ describe('preloadPlan', () => {
   const none = new Set<ScreenId>()
 
   it('начинает с самых частых экранов и без текущего', () => {
-    expect(preloadPlan('play', false, none).slice(0, 4)).toEqual(['playhub', 'skins', 'settings', 'servers'])
+    expect(preloadPlan('play', false, none).slice(0, 4)).toEqual(['playhub', 'settings', 'servers', 'mods'])
   })
 
   it('на слабом ПК — только два следующих', () => {
-    expect(preloadPlan('play', true, none)).toEqual(['playhub', 'skins'])
+    expect(preloadPlan('play', true, none)).toEqual(['playhub', 'settings'])
     expect(preloadPlan('play', true, none).length).toBe(WEAK_PRELOAD)
   })
 
   it('уже начатые экраны пропускаются, а слабому ПК достаются следующие по вероятности', () => {
-    expect(preloadPlan('play', true, new Set<ScreenId>(['playhub']))).toEqual(['skins', 'settings'])
+    expect(preloadPlan('play', true, new Set<ScreenId>(['playhub']))).toEqual(['settings', 'servers'])
   })
 
-  it('с экрана скинов вперёд идут лобби и библиотека', () => {
-    expect(preloadPlan('skins', false, none).slice(0, 3)).toEqual(['play', 'playhub', 'settings'])
+  it('с экрана настроек вперёд идут главная и библиотека', () => {
+    expect(preloadPlan('settings', false, none).slice(0, 3)).toEqual(['play', 'playhub', 'servers'])
   })
 
-  it('в порядке все 7 экранов ровно по разу', () => {
-    expect(new Set(PRELOAD_ORDER).size).toBe(7)
+  it('в порядке все 6 экранов ровно по разу', () => {
+    expect(new Set(PRELOAD_ORDER).size).toBe(6)
   })
 })

@@ -8,9 +8,9 @@ import { tx } from '../i18n'
 import type { SoundEvent } from '../lib/sound'
 
 /** Screens of the original project's cloud features. They no longer exist: opening one lands on the main screen. */
-export const DEAD_SCREENS = ['premium', 'plus', 'rubies', 'friends', 'top', 'chat', 'hosting'] as const
+export const DEAD_SCREENS = ['premium', 'plus', 'rubies', 'friends', 'top', 'chat', 'hosting', 'skins'] as const
 export type DeadScreenId = (typeof DEAD_SCREENS)[number]
-export type LiveScreenId = 'play' | 'builds' | 'servers' | 'mods' | 'skins' | 'playhub' | 'settings'
+export type LiveScreenId = 'play' | 'builds' | 'servers' | 'mods' | 'playhub' | 'settings'
 export type ScreenId = LiveScreenId | DeadScreenId
 export const liveScreen = (s: ScreenId): LiveScreenId => ((DEAD_SCREENS as readonly string[]).includes(s) ? 'play' : (s as LiveScreenId))
 export type ModalId =

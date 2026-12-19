@@ -26,7 +26,6 @@ const NAV: { id: ScreenId; icon: string; label: string; pill?: string; hub?: boo
   { id: 'playhub', icon: 'i-box2', get label() { return t('Мои сборки') }, hub: false },
   { id: 'playhub', icon: 'i-blocks', get label() { return t('Каталог') }, hub: true },
   { id: 'servers', icon: 'i-server', get label() { return t('Серверы') } },
-  { id: 'skins', icon: 'i-shirt', get label() { return t('Скины') } },
 ]
 
 const NAV_BOTTOM: { id: ScreenId; icon: string; label: string }[] = [{ id: 'settings', icon: 'i-settings', get label() { return t('Настройки') } }]
