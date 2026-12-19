@@ -647,7 +647,7 @@ fn refuse_inside_flatpak() -> Result<(), String> {
 }
 
 const FLATPAK_UPDATE_HINT: &str =
-    "лаунчер из Flatpak обновляется через магазин приложений или командой flatpak update net.millida.launcher";
+    "лаунчер из Flatpak обновляется через магазин приложений или командой flatpak update dev.ouken.launcher";
 
 /// One preparation of an update at a time. The core's tray loop and the window can both ask for the same file: two
 /// downloads into one path made the loser delete the winner's good file (on Windows its rename fails while the

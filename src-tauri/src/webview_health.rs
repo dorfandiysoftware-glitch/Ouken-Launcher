@@ -155,7 +155,7 @@ const ARGS_VAR: &str = "WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS";
 /// Tauri's app_local_data_dir, known before the app exists.
 #[cfg(target_os = "windows")]
 fn local_dir() -> Option<std::path::PathBuf> {
-    dirs::data_local_dir().map(|d| d.join("net.millida.launcher"))
+    dirs::data_local_dir().map(|d| d.join("dev.ouken.launcher"))
 }
 
 #[cfg(target_os = "windows")]

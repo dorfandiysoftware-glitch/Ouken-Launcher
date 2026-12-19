@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Millida Launcher",
+  "productName": "Ouken Launcher",
   "version": "2.21.0",
-  "identifier": "net.millida.launcher",
+  "identifier": "dev.ouken.launcher",
   "build": {
     "beforeDevCommand": "bun run dev",
     "devUrl": "http://localhost:5173",
@@ -14,7 +14,7 @@
     "withGlobalTauri": false,
     "windows": [
       {
-        "title": "Millida Launcher",
+        "title": "Ouken Launcher",
         "width": 1200,
         "height": 760,
         "minWidth": 980,
@@ -179,12 +179,12 @@
       "rpm",
       "appimage"
     ],
-    "publisher": "Millida",
-    "homepage": "https://millida.net/launcher",
-    "copyright": "© 2026 Millida (Roman Babaskin)",
+    "publisher": "Ouken",
+    "homepage": "https://github.com/dorfandiysoftware-glitch/Ouken-Launcher",
+    "copyright": "© 2026 Ouken Launcher contributors; based on Millida Launcher (GPL-3.0)",
     "category": "Game",
     "shortDescription": "Лаунчер Minecraft",
-    "longDescription": "Лаунчер Minecraft от Millida: версии от Mojang, загрузчики Fabric, Quilt, Forge и NeoForge, моды и модпаки с Modrinth и CurseForge.",
+    "longDescription": "Ouken Launcher — открытый лаунчер Minecraft без серверов и телеметрии: версии от Mojang, загрузчики Fabric, Quilt, Forge и NeoForge, моды и модпаки с Modrinth и CurseForge.",
     "icon": [
       "icons/icon.icns",
       "icons/icon.ico",
@@ -232,7 +232,7 @@
     "deep-link": {
       "desktop": {
         "schemes": [
-          "millida"
+          "ouken"
         ]
       }
     },

@@ -4,7 +4,7 @@
 
 /// The installer stamps the bundle identifier on the shortcuts as their AppUserModelID.
 #[cfg(target_os = "windows")]
-const AUMID: &str = "net.millida.launcher";
+const AUMID: &str = "dev.ouken.launcher";
 
 /// A toast under an id that has no Start menu shortcut (a portable or winget install, a deleted
 /// shortcut) is dropped silently. Registering the id with a display name under the user's own
